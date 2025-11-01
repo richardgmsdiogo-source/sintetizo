@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memória — Plataformas</title><link rel="stylesheet" href="styles.css"></head><body>
+<header class="top">
+  <div style="display:flex;gap:12px;align-items:center"><div class="s">S</div><div><strong>Memória: Plataformas</strong><br><small>Com imagens locais (opcional) ou iniciais</small></div></div>
+  <div class="controls">
+    <label>Dificuldade:
+      <select id="difficulty">
+        <option value="4x4">Fácil 4×4 (8 pares)</option>
+        <option value="5x6">Médio 5×6 (15 pares)</option>
+        <option value="6x6">Difícil 6×6 (18 pares)</option>
+      </select>
+    </label>
+    <button id="start" class="btn">Novo jogo</button>
+    <span class="pill">Tempo: <strong id="time">00:00</strong></span>
+    <span class="pill">Movimentos: <strong id="moves">0</strong></span>
+  </div>
+</header>
+<main class="main"><div id="board" class="board"></div></main>
+<script src="app.js"></script></body></html>

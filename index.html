@@ -1,0 +1,53 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma Sintetizo</title>
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="topbar">
+  <div class="brand"><div class="sbadge">S</div><div><h1>Plataforma Sintetizo</h1><small>Jogos interativos para aprender e engajar</small></div></div>
+</header>
+
+<main class="layout">
+  <aside class="menu">
+    <button class="item" data-src="palavras_cruzadas/index.html">🧩 Palavras Cruzadas</button>
+    <button class="item" data-src="caca_palavras/index.html">🔎 Caça‑palavras</button>
+    <button class="item" data-src="memoria_plataformas/index.html">🃏 Memória (Plataformas)</button>
+    <button class="item" data-src="quiz_palavras_chave/index.html">❓ Quiz Palavras‑chave</button>
+    <button class="item" data-src="flashcards_termos/index.html">🗂️ Flashcards</button>
+  </aside>
+
+  <section class="stage">
+    <div class="stage-head">
+      <div class="stage-title"><strong id="title">Bem‑vindo</strong></div>
+      <div class="actions"><button id="fullscreen" class="btn">⛶ Tela cheia</button></div>
+    </div>
+    <div class="hero">
+      <h2>Plataforma Sintetizo</h2>
+      <p>Escolha um jogo no menu. O player ocupa quase a tela inteira e funciona 100% offline.</p>
+    </div>
+    <iframe id="play" title="Player" sandbox="allow-scripts allow-same-origin" loading="lazy" style="display:none"></iframe>
+  </section>
+</main>
+
+<script>
+const frame=document.getElementById('play');
+const title=document.getElementById('title');
+document.querySelectorAll('.item').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    frame.src=btn.dataset.src;
+    frame.style.display='block';
+    document.querySelector('.hero').style.display='none';
+    document.querySelectorAll('.item').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    title.textContent=btn.textContent.trim();
+  });
+});
+document.getElementById('fullscreen').addEventListener('click',()=>{
+  const el=document.querySelector('.stage');
+  if(document.fullscreenElement) document.exitFullscreen();
+  else el.requestFullscreen();
+});
+</script>
+
+<footer class="signature">Criado por <b>Richard Alex</b> · @richard.gms</footer>
+</body></html>

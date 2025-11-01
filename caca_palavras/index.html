@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caça‑palavras</title><link rel="stylesheet" href="styles.css"></head><body>
+<header class="top">
+  <div style="display:flex;gap:12px;align-items:center">
+    <div class="s">S</div>
+    <div><strong>Caça‑palavras</strong><br><small>Arraste OU clique na primeira e na última letra</small></div>
+  </div>
+  <div class="ctrls">
+    <select id="cat"></select>
+    <button id="novo">Nova grade</button>
+    <button id="ajuda">Mostrar dicas</button>
+  </div>
+</header>
+<main class="wrap">
+  <div>
+    <div id="board" class="board"></div>
+    <div class="info">Dica: funciona com <b>arrastar</b> (mouse/touch) ou <b>clique-início + clique-fim</b>. Diagonais valem.</div>
+  </div>
+  <aside class="side"><strong>Palavras</strong><ul id="list"></ul></aside>
+</main>
+<script src="app.js"></script></body></html>
